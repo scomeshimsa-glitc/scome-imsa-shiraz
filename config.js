@@ -11,7 +11,7 @@ window.SCOME_CONFIG = {
   imsaLogoPath: 'assets/imsa-shiraz-wordmark.jpg',
   scomeLogoPath: '',
   logoPath: 'assets/scome-mark.png',
-  registrationUrl: '',
+  registrationUrl: 'https://forms.gle/Y7Kfjgky3nBKnef46',
   instagramUrl: 'https://www.instagram.com/imsa_shiraz?igsh=bGtxNHppMDRnZGlt',
   xUrl: 'https://x.com/imsa_shiraz',
   telegramUrl: 'https://t.me/MSA_sums',

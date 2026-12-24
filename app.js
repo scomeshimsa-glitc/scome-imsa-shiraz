@@ -78,7 +78,6 @@
   function award(key, amount, badge) {
     if (state.awarded[key]) return false;
     state.awarded[key] = true;
-    state.xp += amount;
     if (badge && !state.badges.includes(badge)) state.badges.push(badge);
     return true;
   }
@@ -89,7 +88,7 @@
     if (awardKey) award(awardKey, amount, badge);
     saveState();
     renderAll();
-    if (newlyCompleted) showToast(`مرحله ${digits(index + 1)} تکمیل شد؛ ${digits(state.xp)} XP داری.`);
+    if (newlyCompleted) showToast(`مرحله ${digits(index + 1)} تکمیل شد.`);
   }
 
   function showToast(message) {
@@ -111,7 +110,7 @@
     const completedCount = state.completed.filter(Boolean).length;
     const progress = (completedCount / stageCount) * 100;
     $('#progress-fill').style.width = `${progress}%`;
-    $('#progress-label').textContent = `مرحله ${digits(state.currentStage + 1)} از ${digits(stageCount)} · ${digits(state.xp)} XP`;
+    $('#progress-label').textContent = `پیشرفت دفترچه: ${digits(completedCount)} از ${digits(stageCount)} مرحله`;
     const bar = $('.progress-track');
     bar.setAttribute('aria-valuenow', completedCount);
     bar.setAttribute('aria-valuetext', `${digits(completedCount)} مرحله از ${digits(stageCount)} تکمیل شده`);
@@ -154,20 +153,19 @@
     $$('.answer-option').forEach(button => {
       const selected = button.dataset.answer === state.scenarioAnswer;
       button.classList.toggle('is-selected', selected);
-      button.classList.toggle('is-correct', selected && state.scenarioAnswer === 'B');
-      button.classList.toggle('is-other', Boolean(state.scenarioAnswer) && !selected);
+      button.classList.remove('is-correct', 'is-other');
       button.setAttribute('aria-pressed', selected);
     });
     const feedback = $('#scenario-feedback');
     if (!state.scenarioAnswer) { feedback.hidden = true; return; }
     feedback.hidden = false;
-    if (state.scenarioAnswer === 'B') {
-      feedback.className = 'feedback-box';
-      feedback.innerHTML = 'دقیقاً! قبل از طراحی راه‌حل باید مسئله را شناخت، نیاز دانشجویان را سنجید و سپس مداخله آموزشی متناسب طراحی و ارزیابی کرد.<br><b>اینجاست که SCOME وارد عمل می‌شود.</b>';
-    } else {
-      feedback.className = 'feedback-box is-reflective';
-      feedback.innerHTML = 'این انتخاب ممکن است بخشی از مشکل را حل کند؛ اما آیا علت اصلی فاصله علوم پایه و بالین را شناسایی می‌کند؟<br><b>ابتدا باید مسئله را ارزیابی کنیم.</b>';
-    }
+    const feedbackByAnswer = {
+      A: 'سریع به نیاز فوری پاسخ می‌دهد؛ اما بدون شناخت ریشهٔ مشکل ممکن است فقط ساعت کلاس اضافه شود.',
+      B: 'تصویر دقیق‌تری از مسئله می‌دهد؛ اما اگر به اقدام نرسد، در حد یک پرسشنامه می‌ماند.',
+      C: 'ایده را در عمل می‌آزماید؛ اما باید از قبل معلوم باشد چه چیزی و چگونه ارزیابی می‌شود.'
+    };
+    feedback.className = 'feedback-box';
+    feedback.textContent = feedbackByAnswer[state.scenarioAnswer] || '';
   }
 
   function renderFields() {
@@ -277,6 +275,12 @@
     completion.classList.toggle('is-done', state.completed[5]);
     $('#finish-journey').textContent = state.completed[5] ? 'تجربه ثبت شده است' : 'ثبت تکمیل تجربه';
     $('#finish-journey').disabled = state.completed[5];
+    const registration = $('#join-invitation');
+    if (registration && config.registrationUrl) {
+      registration.href = config.registrationUrl;
+      registration.target = '_blank';
+      registration.rel = 'noreferrer noopener';
+    }
   }
 
   function renderBadges() {
@@ -369,23 +373,24 @@
     }
 
     if (event.target.closest('#start-experience')) {
-      state.entered = true;
-      saveState(); renderAll();
-      document.querySelector('.stage-shell').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const gate = $('#booklet-gate');
+      gate.classList.add('is-opening');
+      window.setTimeout(() => {
+        state.entered = true;
+        saveState(); renderAll();
+        document.querySelector('.stage-shell').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 900);
       return;
     }
 
-    if (event.target.closest('#join-invitation')) {
-      showToast('دعوت ثبت شد؛ برای ادامه گفت‌وگو، کانال‌های تأییدشده IMSA Shiraz را دنبال کن.');
-      return;
-    }
+    if (event.target.closest('#join-invitation')) return;
 
     if (event.target.closest('#registration-cta') && event.target.closest('#registration-cta').getAttribute('aria-disabled') === 'true') {
       event.preventDefault(); showToast('لینک ثبت‌نام هنوز تنظیم نشده است؛ آن را در فایل config.js وارد کنید.'); return;
     }
 
     if (event.target.closest('#reset-progress')) {
-      const shouldReset = window.confirm('پیشرفت، امتیاز و انتخاب‌های این تجربه پاک شود؟');
+      const shouldReset = window.confirm('پیشرفت و انتخاب‌های این تجربه پاک شود؟');
       if (!shouldReset) return;
       state = defaultState(); saveState(); renderAll(); goToStage(0); showToast('تجربه از ابتدا آماده شد.');
     }
