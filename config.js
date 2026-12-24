@@ -1,16 +1,21 @@
 /*
-  Local editing guide:
-  1) Change the values below for your faculty or local committee.
-  2) Keep registrationUrl empty until you have a real registration form.
-  3) Change missionStatus only after the local team confirms the status.
+  تنظیمات هویت محلی IMSA Shiraz
+  اگر فایل لوگوی رسمی در اختیار تیم قرار گرفت، مسیر آن را در imsaLogoPath یا scomeLogoPath وارد کن.
+  تا زمانی که لینک شبکه اجتماعی یا فرم رسمی تأیید نشده است، مقدار آن را خالی نگه دار.
 */
 window.SCOME_CONFIG = {
-  committeeName: 'تیم محلی SCOME',
-  facultyName: 'دانشکده پزشکی شما',
+  organizationName: 'IMSA Shiraz',
+  organizationPersian: 'انجمن علمی دانشجویان پزشکی شیراز',
+  committeeName: 'SCOME | کمیته آموزش پزشکی',
+  facultyName: 'دانشکده پزشکی شیراز',
+  imsaLogoPath: '',
+  scomeLogoPath: '',
   logoPath: 'assets/scome-mark.png',
   registrationUrl: '',
+  telegramUrl: '',
+  instagramUrl: '',
   contactEmail: '',
-  contactText: 'اطلاعات تماس تیم محلی را در config.js وارد کنید.',
+  contactText: 'اطلاعات تماس و لینک‌های محلی پس از تأیید تیم در همین فایل اضافه می‌شوند.',
   missionStatus: 'پیشنهادی',
-  projectStatus: 'نسخه آموزشی / قابل ویرایش'
+  projectStatus: 'نسخه معرفی عمومی / فعالیت‌های محلی نیازمند تأیید تیم هستند.'
 };

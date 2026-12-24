@@ -1,40 +1,36 @@
-# Requirements — SCOME Interactive Experience
+# Requirements — SCOME | IMSA Shiraz
 
-## Product goal
+## Identity
 
-Build a coherent 5–7 minute Persian, RTL educational journey that helps medical students understand IFMSA, SCOME, the role of student stakeholders in medical education, local project opportunities, and ways to contribute.
+The experience represents the real medical student organization **IMSA Shiraz | انجمن علمی دانشجویان پزشکی شیراز** and its **SCOME | کمیته آموزش پزشکی** committee. The core statement is: «آموزش پزشکی خودبه‌خود بهتر نمی‌شود؛ کسانی آن را بهتر می‌کنند که برای تغییر آن قدم برمی‌دارند.»
 
-## Required experience
+Official supplied logo files must be used unchanged when provided. The current repository contains configurable logo slots but no official IMSA Shiraz or SCOME logo attachment was present; it must not fabricate or recolor an official logo.
 
-- Six stages: The Question, Meet SCOME, Explore the Fields, SCOME at Our Faculty, Choose Your Mission, Join the Movement.
-- The interface and visible content are Persian, with established English medical-education terms used sparingly where useful.
-- Narrative interaction rather than a conventional brochure: scenario, feedback, exploration, mission panels, interest selection, personalized summary.
-- Persistent progress indicator, stage completion states, smooth but restrained transitions, and navigation to revisit stages.
-- Gamification that supports learning: XP, badges, knowledge check, no punishment, no leaderboard.
+## Experience
 
-## Content requirements
+The site is an immersive Persian RTL digital booklet with a full-screen entrance, progressive disclosure, stable stage navigation, persistent progress, XP, badges, scenarios, local project dossiers, and a final invitation. It should feel academic and discovery-led, not like a childish game or a generic landing page.
 
-- Stage 1 contains the exact core question and three answer options; B is the best response and A/C receive constructive feedback.
-- Stage 2 accurately explains SCOME as an IFMSA standing committee and includes the five high-level areas supplied by the user.
-- Stage 3 presents seven educationally organized SCOME-related fields. They must not be described as seven official subcommittees. Each field has explanation, importance, examples, and a reflection prompt.
-- Stage 4 presents five faculty missions with problem, solution, implementation, outcome, collaborators, evaluation indicators, and explicit status labels. Default status is پیشنهادی until local configuration is changed.
-- Stage 5 supports multiple selectable interests and generates a factual, non-diagnostic mission summary with a disclaimer.
-- Stage 6 includes the supplied closing message and a configurable registration CTA. If no registration URL is configured, do not invent one.
-- Include compact official IFMSA references and working links.
+The six stages are: an opening question, SCOME introduction, the two official branches, SCOME in local practice, interest-based role discovery, and an invitation to join the IMSA Shiraz medical education core.
 
-## Technical requirements
+## Official branches
 
-- GitHub Pages-friendly static project: HTML, CSS, JavaScript; no required backend.
-- Mobile-first, RTL, semantic HTML, accessible contrast, keyboard-accessible controls, responsive layout, and reduced-motion support.
-- No unnecessary dependencies. Use centralized `config.js` and data arrays in `app.js` for content editing.
-- Use localStorage for progress, completed stages, XP, selected interests, earned badges, and explored fields/missions; include reset.
-- Award XP only once per action. Avoid broken image placeholders.
-- Include `public/manus-routes.json`, a README, deployment configuration, and a project logo metadata file.
+The most important educational section explicitly presents:
 
-## Local configuration defaults
+- **Teaching Medical Skills (TMS) | آموزش مهارت‌های پزشکی**, focused on practical and clinical skills, workshops, experiential learning, practice, and feedback.
+- **Medical Education Systems (MES) | نظام‌های آموزش پزشکی**, focused on understanding, evaluating, and improving medical education systems, student participation, feedback, advocacy, and educational research.
 
-- Local committee name: تیم محلی SCOME
-- Faculty name: دانشکده پزشکی شما
-- Registration URL: empty placeholder (must be configured before use)
-- Contact: editable placeholder
-- Project statuses: editable and default to پیشنهادی.
+Each branch includes examples and its own knowledge-check scenario. Option 2 is the preferred answer for both; incorrect answers receive constructive feedback. The branches are complementary and lead to better medical education, better-prepared physicians, and better healthcare.
+
+## IMSA Shiraz practice
+
+Local examples remain explicitly proposed by default and include clinical skills workshops, basic-science-to-bedside learning, modern educational approaches, student participation, and medical education research. No local project is described as completed without confirmation.
+
+## Participation and invitation
+
+Role discovery supports multiple selections and produces an interest summary. It is not a validated personality test. The final section uses the supplied invitation message, emphasizes that prior experience is not required, and does not contain a registration form, application URL, or invented membership link.
+
+Configurable Telegram and Instagram fields remain empty until official local URLs are confirmed. National references may be shown only as the handles and contact details supplied in the brief.
+
+## Technical
+
+Static HTML/CSS/JavaScript, mobile-first RTL, localStorage persistence, accessible controls, responsive/reduced-motion styling, GitHub Pages workflow, editable `config.js`, source documentation, and official IFMSA references. The managed build output is `dist/` and is generated rather than committed.

@@ -2,7 +2,7 @@
   'use strict';
 
   const config = window.SCOME_CONFIG || {};
-  const STORAGE_KEY = 'scome-experience-v1';
+  const STORAGE_KEY = 'scome-shiraz-experience-v2';
   const stageCount = 6;
   const faDigits = '۰۱۲۳۴۵۶۷۸۹';
 
@@ -36,6 +36,7 @@
   const badgeDefinitions = [
     { id: 'کنجکاو آموزشی', icon: '◌', title: 'کنجکاو آموزشی', hint: 'با پاسخ به مسئله شروع کن' },
     { id: 'SCOME Explorer', icon: '◎', title: 'SCOME Explorer', hint: 'ساختار SCOME را بشناس' },
+    { id: 'دو مسیر SCOME', icon: '⇄', title: 'کاشف دو مسیر', hint: 'TMS و MES را مقایسه کن' },
     { id: 'Medical Education Explorer', icon: '⌁', title: 'کاوشگر آموزش پزشکی', hint: 'هر هفت حوزه را ببین' },
     { id: 'طراح تغییر آموزشی', icon: '✦', title: 'طراح تغییر آموزشی', hint: 'پرونده‌های محلی را مرور کن' },
     { id: 'همکار آموزش پزشکی', icon: '↗', title: 'همکار آموزش پزشکی', hint: 'مأموریت خودت را بساز' }
@@ -43,6 +44,7 @@
 
   const defaultState = () => ({
     currentStage: 0,
+    entered: false,
     completed: Array(stageCount).fill(false),
     xp: 0,
     awarded: {},
@@ -51,6 +53,7 @@
     selectedInterests: [],
     badges: [],
     scenarioAnswer: null,
+    branchAnswers: {},
     missionSummary: false,
     openField: null,
     openMission: null
@@ -127,6 +130,26 @@
     });
   }
 
+  function renderGate() {
+    const gate = $('#booklet-gate');
+    gate.hidden = Boolean(state.entered);
+    document.body.classList.toggle('gate-open', !state.entered);
+    const logoSlots = [
+      { image: $('#imsa-logo'), fallback: $('#imsa-logo-slot .logo-fallback'), path: config.imsaLogoPath },
+      { image: $('#scome-logo'), fallback: $('#scome-logo-slot .logo-fallback'), path: config.scomeLogoPath }
+    ];
+    logoSlots.forEach(({ image, fallback, path }) => {
+      if (path) {
+        image.src = path;
+        image.hidden = false;
+        fallback.hidden = true;
+      } else {
+        image.hidden = true;
+        fallback.hidden = false;
+      }
+    });
+  }
+
   function renderScenario() {
     $$('.answer-option').forEach(button => {
       const selected = button.dataset.answer === state.scenarioAnswer;
@@ -148,6 +171,7 @@
   }
 
   function renderFields() {
+    if (!$('#fields-grid')) return;
     const viewed = state.exploredFields.length;
     $('#fields-progress-text').textContent = `${digits(viewed)} از ${digits(fields.length)} دیده شده`;
     $('#fields-progress-fill').style.width = `${(viewed / fields.length) * 100}%`;
@@ -165,6 +189,33 @@
         </div>
       </article>`;
     }).join('');
+  }
+
+  function renderBranches() {
+    const answers = state.branchAnswers || {};
+    const answered = Object.keys(answers).length;
+    $('#branches-progress-text').textContent = `${digits(answered)} از ۲ سناریو`;
+    $('#branches-progress-fill').style.width = `${(answered / 2) * 100}%`;
+    $$('.branch-answer').forEach(button => {
+      const selected = answers[button.dataset.branch] === button.dataset.branchAnswer;
+      button.classList.toggle('is-selected', selected);
+      button.classList.toggle('is-correct', selected && button.dataset.branchAnswer === '2');
+      button.classList.toggle('is-other', Boolean(answers[button.dataset.branch]) && !selected);
+      button.setAttribute('aria-pressed', selected);
+    });
+    ['tms', 'mes'].forEach(branch => {
+      const feedback = $(`#${branch}-feedback`);
+      if (!feedback) return;
+      const answer = answers[branch];
+      feedback.hidden = !answer;
+      if (answer === '2') {
+        feedback.className = 'branch-feedback is-correct-feedback';
+        feedback.textContent = branch === 'tms' ? 'دقیقاً! در آموزش مهارت‌های پزشکی، صرفاً دانستن کافی نیست؛ فرصت تمرین، دریافت بازخورد و ارزیابی عملکرد نیز اهمیت دارد.' : 'مشارکت مؤثر در بهبود نظام آموزش پزشکی با شناخت مسئله، جمع‌آوری شواهد و ارائه راه‌حل‌های قابل بررسی آغاز می‌شود.';
+      } else if (answer) {
+        feedback.className = 'branch-feedback is-reflective-feedback';
+        feedback.textContent = branch === 'tms' ? 'این انتخاب به‌تنهایی شکاف مهارتی را پر نمی‌کند؛ مهارت به تمرین، بازخورد و ارزیابی نیاز دارد.' : 'انتقاد یا نادیده گرفتن مسئله، بدون جمع‌آوری شواهد و پیشنهاد قابل بررسی، مسیر بهبود را روشن نمی‌کند.';
+      }
+    });
   }
 
   function renderMissions() {
@@ -209,18 +260,10 @@
   }
 
   function renderFinal() {
-    const cta = $('#registration-cta');
-    const hasUrl = Boolean(config.registrationUrl && config.registrationUrl.trim());
-    if (hasUrl) {
-      cta.href = config.registrationUrl;
-      cta.removeAttribute('aria-disabled');
-      cta.title = 'باز کردن فرم ثبت‌نام';
-    } else {
-      cta.href = '#registration-cta';
-      cta.setAttribute('aria-disabled', 'true');
-      cta.title = 'registrationUrl را در config.js تنظیم کنید';
-    }
-    $('#footer-config-note').textContent = hasUrl ? `ثبت‌نام: ${config.registrationUrl}` : 'برای فعال شدن CTA، registrationUrl را در config.js وارد کنید.';
+    const contact = config.contactEmail ? `ایمیل: ${config.contactEmail}` : config.contactText;
+    $('#footer-config-note').textContent = `${config.organizationName || 'IMSA Shiraz'} · ${contact || 'SCOME | Learn. Teach. Improve.'}`;
+    const socials = [config.telegramUrl ? `تلگرام: ${config.telegramUrl}` : '', config.instagramUrl ? `اینستاگرام: ${config.instagramUrl}` : ''].filter(Boolean);
+    $('#social-placeholder').textContent = socials.length ? socials.join(' · ') : 'تلگرام و اینستاگرام محلی پس از تأیید در config.js اضافه می‌شوند.';
     const completion = $('#completion-box');
     completion.classList.toggle('is-done', state.completed[5]);
     $('#finish-journey').textContent = state.completed[5] ? 'تجربه ثبت شده است' : 'ثبت تکمیل تجربه';
@@ -237,7 +280,7 @@
   }
 
   function renderAll() {
-    renderProgress(); renderStages(); renderScenario(); renderFields(); renderMissions(); renderInterests(); renderFinal(); renderBadges();
+    renderGate(); renderProgress(); renderStages(); renderScenario(); renderBranches(); renderFields(); renderMissions(); renderInterests(); renderFinal(); renderBadges();
   }
 
   document.addEventListener('click', (event) => {
@@ -248,6 +291,18 @@
     if (answer) {
       state.scenarioAnswer = answer.dataset.answer;
       if (award('scenario', 100, 'کنجکاو آموزشی')) state.completed[0] = true;
+      saveState(); renderAll(); return;
+    }
+
+    const branchAnswer = event.target.closest('[data-branch-answer]');
+    if (branchAnswer) {
+      const branch = branchAnswer.dataset.branch;
+      state.branchAnswers[branch] = branchAnswer.dataset.branchAnswer;
+      award(`branch-${branch}`, 50);
+      if (Object.keys(state.branchAnswers).length === 2) {
+        state.completed[2] = true;
+        award('branches-badge', 0, 'دو مسیر SCOME');
+      }
       saveState(); renderAll(); return;
     }
 
@@ -301,6 +356,18 @@
 
     if (event.target.closest('#finish-journey')) {
       completeStage(5, 0, 'finish', 'SCOME Explorer');
+      return;
+    }
+
+    if (event.target.closest('#start-experience')) {
+      state.entered = true;
+      saveState(); renderAll();
+      document.querySelector('.stage-shell').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    if (event.target.closest('#join-invitation')) {
+      showToast('دعوت ثبت شد؛ برای ادامه گفت‌وگو، کانال‌های تأییدشده IMSA Shiraz را دنبال کن.');
       return;
     }
 

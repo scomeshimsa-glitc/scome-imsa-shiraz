@@ -295,3 +295,67 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(38, 154, 117, .4
   .dossier-lists, .summary-contributions, .badges-list { grid-template-columns: 1fr; } .status-key { margin-top: 15px; } .join-button { margin-top: 19px; } .completion-box { flex-wrap: wrap; } .completion-box .secondary-button { width: 100%; } .site-footer { grid-template-columns: 1fr; gap: 22px; } .final-collage { grid-template-columns: 1fr 1fr; } .final-collage img { height: 185px; } .final-collage img:last-child { height: 115px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+
+/* IMSA Shiraz booklet entrance and TMS/MES branch layer */
+body.gate-open { overflow: hidden; }
+.booklet-gate { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 28px; background: #10243a; color: #fff; overflow: auto; }
+.booklet-gate[hidden] { display: none; }
+.gate-grid-line { position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size: 42px 42px; mask-image: radial-gradient(circle at center, black, transparent 72%); }
+.gate-paper { position: relative; width: min(760px, 100%); min-height: min(760px, calc(100vh - 56px)); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 5vw, 56px); background: #f7f9fc; color: var(--navy); border-radius: 5px; box-shadow: 0 30px 100px rgba(0,0,0,.25); transform: rotate(-.35deg); animation: gateRise .7s var(--ease) both; }
+@keyframes gateRise { from { opacity: 0; transform: translateY(22px) rotate(-1.2deg); } to { opacity: 1; transform: translateY(0) rotate(-.35deg); } }
+.gate-paper::before { content: ''; position: absolute; inset: 14px; border: 1px solid #dbe4ec; pointer-events: none; }
+.gate-topline, .gate-bottomline { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 18px; color: var(--muted); direction: ltr; font-size: .61rem; letter-spacing: .08em; }
+.gate-bottomline { direction: rtl; color: var(--teal-dark); font-size: .66rem; letter-spacing: 0; }
+.gate-identity { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; margin-top: 30px; }
+.identity-divider { color: var(--coral); font-size: 1.4rem; }
+.official-logo-slot { min-width: 118px; min-height: 68px; display: grid; place-items: center; border: 1px solid #d7e1e9; background: rgba(255,255,255,.65); border-radius: 12px; padding: 9px 15px; }
+.official-logo-slot img { max-width: 130px; max-height: 62px; object-fit: contain; }
+.logo-fallback { color: var(--blue); font-size: .8rem; line-height: 1.1; text-align: center; direction: ltr; font-weight: 800; letter-spacing: .06em; }
+.logo-fallback b { color: var(--coral); font-size: .66rem; letter-spacing: .12em; }
+.scome-fallback { color: var(--navy); font-size: 1.15rem; }
+.gate-copy { position: relative; z-index: 1; margin: auto 0; padding: 58px 0; max-width: 590px; }
+.gate-copy .eyebrow { color: var(--teal-dark); }
+.gate-copy h1 { margin: 18px 0 17px; font-size: clamp(2.8rem, 8vw, 5.7rem); line-height: 1.16; letter-spacing: -.07em; }
+.gate-copy h1 em { color: var(--teal); font-style: normal; }
+.gate-subtitle { color: var(--muted); font-size: 1rem; line-height: 1.8; margin: 0; }
+.gate-subtitle b { color: var(--blue); }
+.gate-copy blockquote { max-width: 515px; margin: 31px 0 0; border-right: 3px solid var(--coral); padding: 4px 14px 4px 0; color: var(--navy); font-size: .98rem; line-height: 2; }
+.gate-start { position: relative; z-index: 1; align-self: start; display: inline-flex; align-items: center; gap: 20px; border: 0; border-radius: 10px; padding: 14px 18px; background: var(--navy); color: #fff; cursor: pointer; font-size: .82rem; font-weight: 800; transition: .25s var(--ease); }
+.gate-start:hover { background: var(--teal); transform: translateX(-4px); }
+.gate-start i { font-style: normal; font-size: 1.2rem; }
+.branch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+.branch-card { position: relative; padding: 23px; border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; }
+.branch-card::after { content: ''; position: absolute; left: -35px; bottom: -48px; width: 145px; height: 145px; border: 1px solid rgba(38,154,117,.22); border-radius: 50%; }
+.branch-tms { background: #f4faf8; border-color: #c9e7dc; }
+.branch-mes { background: #f6f8fc; border-color: #d7e0ee; }
+.branch-topline { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .64rem; direction: ltr; }
+.branch-code { color: var(--teal-dark); font-size: .82rem; font-weight: 800; letter-spacing: .13em; }
+.branch-card h3 { margin: 18px 0 8px; color: var(--navy); font-size: 1.34rem; }
+.branch-card > p { color: var(--muted); font-size: .74rem; margin: 0 0 10px; line-height: 1.95; }
+.branch-examples { display: flex; flex-wrap: wrap; gap: 6px; margin: 19px 0 21px; }
+.branch-examples span { padding: 5px 8px; border-radius: 5px; background: rgba(255,255,255,.8); border: 1px solid rgba(170,193,206,.45); color: var(--blue); font-size: .62rem; }
+.branch-scenario { position: relative; z-index: 1; display: grid; gap: 7px; padding-top: 16px; border-top: 1px solid rgba(150,174,185,.35); }
+.branch-scenario small { color: var(--coral); font-size: .63rem; font-weight: 800; }
+.branch-scenario strong { color: var(--navy); font-size: .72rem; line-height: 1.8; margin-bottom: 4px; }
+.branch-answer { border: 1px solid #d3dee7; border-radius: 8px; background: rgba(255,255,255,.68); color: var(--muted); cursor: pointer; padding: 8px 9px; text-align: right; font-size: .66rem; transition: .22s var(--ease); }
+.branch-answer:hover, .branch-answer.is-selected { border-color: var(--teal); background: #eaf7f2; color: var(--navy); }
+.branch-answer.is-correct { border-color: #76cdb0; background: #dff3ea; color: var(--teal-dark); }
+.branch-answer.is-other { opacity: .58; }
+.branch-answer b { color: var(--teal-dark); margin-left: 5px; }
+.branch-feedback { border-right: 2px solid var(--teal); padding: 5px 9px 5px 0; font-size: .66rem; line-height: 1.9; }
+.branch-feedback.is-reflective-feedback { border-color: var(--coral); color: #a35342; }
+.branch-feedback.is-correct-feedback { color: var(--teal-dark); }
+.branch-bridge { display: grid; grid-template-columns: 1fr auto 1fr auto 1.5fr; gap: 14px; align-items: center; margin-top: 27px; padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--navy); color: #fff; text-align: center; }
+.branch-bridge div { display: grid; gap: 2px; }
+.branch-bridge span { color: #8ed5bb; font-size: .7rem; font-weight: 800; direction: ltr; }
+.branch-bridge b { font-size: .72rem; line-height: 1.7; }
+.branch-bridge i { color: var(--coral); font-style: normal; font-size: 1.2rem; }
+.branch-bridge strong { color: #fff; font-size: .85rem; line-height: 1.7; }
+.branch-bridge small { color: #aac0d1; font-size: .62rem; font-weight: 500; }
+.final-emphasis { display: grid; gap: 6px; margin-top: 23px; border-right: 3px solid var(--teal); padding-right: 13px; color: var(--navy); font-size: .76rem; }
+.final-emphasis b { color: var(--teal-dark); font-size: .93rem; }
+.final-emphasis span { color: var(--muted); }
+.social-placeholder, .national-reference { color: var(--muted); font-size: .63rem; line-height: 1.7; }
+.national-reference { color: var(--blue); direction: ltr; text-align: right; }
+@media (max-width: 800px) { .branch-grid { grid-template-columns: 1fr; } .branch-bridge { grid-template-columns: 1fr; gap: 6px; } .branch-bridge i { transform: rotate(-90deg); } }
+@media (max-width: 640px) { .booklet-gate { padding: 14px; } .gate-paper { min-height: calc(100vh - 28px); padding: 22px; } .gate-identity { margin-top: 24px; } .official-logo-slot { min-width: 90px; } .gate-copy { padding: 36px 0; } .gate-copy h1 { font-size: 3rem; } .gate-copy blockquote { font-size: .82rem; } .gate-topline, .gate-bottomline { font-size: .53rem; } }

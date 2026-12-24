@@ -1,72 +1,34 @@
-# Architecture & Design — SCOME Interactive Experience
+# Architecture & Design — SCOME | IMSA Shiraz
 
-## Design options considered
+## Direction
 
-- **Editorial clinical atlas** — 0.06 probability: calm navy/ivory reading surface with clinical annotations.
-- **Learning-lab control room** — 0.04 probability: dense dashboards, technical grids, and instrument-like controls.
-- **Field notebook / evidence trail** — 0.08 probability: a premium academic journey built from a vertical evidence rail, numbered observations, and tactile paper-like panels.
+A premium Persian RTL **academic field notebook / interactive digital booklet**. The visitor opens a cover-like entrance, then moves through six numbered pages. Each page reveals a useful idea, decision, comparison, or next step.
 
-Chosen direction: **Field notebook / evidence trail**.
+## Identity
 
-## Design movement
+The visual system uses deep navy for trust and academic focus, SCOME teal for participation and improvement, academic blue for structure, coral for reflective prompts, and paper-white surfaces for the booklet metaphor. IMSA Shiraz and SCOME logo slots are configurable in `config.js`. Because no official logo files were attached in the current project, the experience shows neutral fallback wordmarks rather than fabricating official marks.
 
-A contemporary editorial interpretation of a medical field notebook: quiet academic surfaces, measured typographic hierarchy, evidence tags, and a single teal “clinical marker” color. The interface feels like a guided study session rather than a marketing page.
+## Experience architecture
 
-## Core principles
+- `index.html` contains the full-screen entrance gate, six stages, branch scenarios, local practice dossiers, interest cards, invitation screen, and footer references.
+- `app.js` owns the state machine, branch scenario feedback, XP, badges, localStorage, identity slots, and final invitation behavior.
+- `config.js` holds organization identity, faculty, logo paths, contact fields, social URLs, and project status.
+- `styles.css` contains the booklet entrance, editorial layout, branch cards, responsive rules, accessible focus states, and reduced-motion behavior.
+- `assets/` contains compressed educational photos and the neutral project mark used only for project metadata; official supplied logos should be placed here and configured without editing their files.
 
-1. **Curiosity before definition:** open with a real educational dilemma, then name SCOME.
-2. **Evidence over hype:** every claim is concise, attributed or clearly marked as a local proposal.
-3. **Progressive disclosure:** cards reveal details when the learner asks; long copy is segmented.
-4. **Agency without pressure:** choices produce guidance and XP, never shame or competitive ranking.
+## Six-stage narrative
 
-## Color philosophy
+1. **پرسش:** a scenario demonstrates stakeholder thinking.
+2. **SCOME:** introduces IFMSA, SCOME, the central partnership statement, and the local relationship.
+3. **دو شاخه:** TMS and MES cards, each with examples and a scenario; a bridge shows their complementarity.
+4. **در عمل:** five IMSA Shiraz-local possibilities, all status-labeled as proposed by default.
+5. **نقش تو:** multi-select interest discovery and a non-diagnostic contribution summary.
+6. **پیوستن:** the official invitation copy, no fabricated form/link, and a completion/badge state.
 
-Deep navy anchors trust and concentration; warm off-white keeps the experience readable like a study sheet; academic blue marks structure and links; teal is the ownable “improvement” color used for active progress, confirmed choices, and clinical highlights; coral is reserved for reflective prompts and subtle emphasis.
+## Interaction principles
 
-## Layout paradigm
+Progress is earned through meaningful actions. Incorrect answers never reduce progress. Branch answers award XP once per branch; badges unlock once; local selections persist; the reset control clears the v2 experience state. The invitation button acknowledges readiness without pretending to submit membership data.
 
-A stable top navigation and progress rail frame one stage at a time. Stage content uses asymmetrical editorial compositions: a question column next to an answer panel, a central IFMSA → SCOME → Local → Project line, and wide mission dossiers instead of uniform card grids. On small screens the rail becomes a compact horizontal stepper.
+## Sources
 
-## Signature elements
-
-- Numbered **evidence markers** (`۰۱`–`۰۶`) beside each stage.
-- A thin **progress pulse** that turns teal as learning actions are completed.
-- **Dossier panels** with status stamps, metadata rows, and expandable sections.
-
-## Interaction philosophy
-
-Clicking should reveal useful information, not trigger decoration. Every action has a visible learning consequence: feedback, a new detail, an XP change, a completion state, or a personalized mission summary. Controls are native buttons/links and remain keyboard accessible.
-
-## Animation
-
-Use 180–320 ms ease-out transitions for panels, 400–650 ms stage entrances, and no looping motion. Progress pulses once on meaningful completion. Respect `prefers-reduced-motion` by disabling transforms and scroll effects.
-
-## Typography system
-
-Use Vazirmatn when available, then Tahoma/system sans fallbacks. Use 800 weight for high-impact Persian headlines, 700 for stage and card titles, 500–600 for labels, and 400/500 for body copy. Body line-height is 1.9; English terms use the same family and a slightly tighter line-height.
-
-## Brand essence
-
-A guided medical-education field notebook for students who want to understand, question, and improve the learning system around them. Personality: **precise, generous, activating**.
-
-## Brand voice
-
-Headlines are direct and thought-provoking; CTAs sound like invitations to participate, not promises. Examples: «قبل از راه‌حل، مسئله را ببین.» and «یک نقش را انتخاب نکن؛ یک مسیر مشارکت را کشف کن.»
-
-## Wordmark & logo
-
-The mark is a compact open-book / ECG hybrid: two navy pages form a shallow V and a teal pulse line crosses the fold. It is paired with the SCOME wordmark and the small descriptor «آموزش پزشکی با مشارکت دانشجو».
-
-## Signature brand color
-
-`#269A75` — **SCOME Teal**, representing educational improvement made visible through participation.
-
-## Technical architecture
-
-- Static HTML entry point with semantic stage sections.
-- `styles.css` for all layout, responsive rules, motion, and accessible states.
-- `config.js` for local committee/faculty/logo/registration/contact/status settings.
-- `app.js` holds content data, state machine, rendering, event delegation, localStorage persistence, XP, badges, and reset behavior.
-- `public/assets/` holds committed image assets and logo.
-- `public/manus-routes.json` declares the root route for Preview and deployment checks.
-- No framework, build step, or backend is required; GitHub Pages can serve the repository root directly.
+The educational framing is grounded in official IFMSA pages for SCOME, Teaching Medical Skills, and Medical Education Systems. The supplied digital booklet URL was reviewed only for interaction patterns: entrance reveal, page-like progression, and progressive content—not for copying graphics or text.
