@@ -138,6 +138,7 @@
       { image: $('#scome-logo'), fallback: $('#scome-logo-slot .logo-fallback'), path: config.scomeLogoPath }
     ];
     logoSlots.forEach(({ image, fallback, path }) => {
+      if (!image && !fallback) return;
       if (path) {
         image.src = path;
         image.hidden = false;
