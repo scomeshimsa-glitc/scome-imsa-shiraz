@@ -459,61 +459,47 @@ body::before { opacity: .1; background-image: radial-gradient(#8b633d .6px, tran
 }
 
 
-/* Final cover corrections requested after review */
+/* Final sample review corrections */
 .booklet-gate::before, .booklet-gate::after {
-  background-color: #d34b68;
+  background-color: #c81e4a;
   background-image:
-    linear-gradient(45deg, transparent 45%, rgba(90,46,23,.88) 46% 54%, transparent 55%),
-    linear-gradient(-45deg, transparent 45%, rgba(90,46,23,.88) 46% 54%, transparent 55%),
-    radial-gradient(circle at 20% 20%, #f2b438 0 14%, transparent 15%),
-    radial-gradient(circle at 80% 20%, #2c6fc7 0 14%, transparent 15%),
-    radial-gradient(circle at 20% 80%, #0f8f8a 0 14%, transparent 15%),
-    radial-gradient(circle at 80% 80%, #c81e4a 0 14%, transparent 15%),
-    linear-gradient(90deg, rgba(255,255,255,.22) 0 8%, transparent 8% 42%, rgba(255,255,255,.18) 42% 50%, transparent 50% 84%, rgba(255,255,255,.22) 84%);
-  background-size: 88px 88px, 88px 88px, 88px 88px, 88px 88px, 88px 88px, 88px 88px, 100% 100%;
-  background-blend-mode: multiply, multiply, normal, normal, normal, normal, normal;
+    repeating-linear-gradient(45deg, transparent 0 30px, #3b1d0e 30px 35px),
+    repeating-linear-gradient(-45deg, transparent 0 30px, #3b1d0e 30px 35px),
+    conic-gradient(#c81e4a, #f0a818, #0f8f8a, #1b4fb5, #c81e4a);
+  background-size: auto, auto, 99px 99px;
+  background-blend-mode: normal, normal, normal;
 }
-.booklet-gate::after { background-color: #159995; }
-.gate-paper {
-  width: min(80vw, 520px);
-  height: min(65vh, 610px);
-  min-height: 0;
-  max-height: 65vh;
-  padding: 28px 24px;
-  gap: 14px;
+.booklet-gate::after { background-color: #c81e4a; }
+.gate-paper { height: auto; min-height: 0; max-height: none; width: min(80vw, 520px); padding: 34px 28px 30px; gap: 16px; }
+.gate-paper::before { display: none; }
+.official-logo-slot { width: auto; height: auto; overflow: visible; background: transparent; }
+.official-logo-slot img { width: 220px; height: auto; max-width: 100%; max-height: none; object-fit: contain; transform: none; mix-blend-mode: multiply; filter: brightness(1.06); }
+.gate-start { font-family: 'Vazirmatn', sans-serif; padding: 11px 26px; }
+.gate-start i { display: none; }
+.stage { border-width: 10px; box-shadow: 0 14px 0 #3f1e10, var(--shadow); }
+.stage::before { display: none; }
+.stage::after {
+  height: 17px;
+  background-color: #c81e4a;
+  background-image: repeating-linear-gradient(45deg, transparent 0 16px, #3b1d0e 16px 20px), repeating-linear-gradient(-45deg, transparent 0 16px, #3b1d0e 16px 20px), conic-gradient(#c81e4a, #f0a818, #0f8f8a, #1b4fb5, #c81e4a);
+  background-size: auto, auto, 68px 68px;
 }
-.official-logo-slot {
-  width: 180px;
-  height: 66px;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  border: 0;
-  background: transparent;
-  padding: 0;
-}
-.official-logo-slot img {
-  width: 220px;
-  height: 96px;
-  max-width: none;
-  max-height: none;
-  object-fit: contain;
-  transform: scale(1.35);
-  mix-blend-mode: multiply;
-  filter: brightness(1.08);
-}
-.gate-start {
-  background: var(--berry);
-  border-radius: 999px;
-  box-shadow: 0 5px 0 #8d1737;
-  padding: 11px 23px;
-}
-.gate-start:hover { background: #a9153c; }
+.stage-heading { padding-top: 24px; margin-bottom: 24px; }
+.stage-heading h2 { font-size: clamp(1.75rem, 4vw, 2.7rem); }
+.stage { padding-inline: clamp(26px, 6vw, 72px); }
+.scenario-panel h3 { max-width: none; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 2; }
+.answer-option { grid-template-columns: 34px 1fr; font-size: 1rem; }
+.answer-option i { display: none; }
 @media (max-width: 640px) {
-  .gate-paper { width: 80vw; height: 65vh; max-height: 65vh; padding: 24px 14px; gap: 10px; }
-  .official-logo-slot { width: 156px; height: 58px; }
-  .official-logo-slot img { width: 192px; height: 84px; transform: scale(1.32); }
-  .gate-copy h1 { font-size: clamp(2.9rem, 13vw, 4.6rem); }
-  .gate-subtitle { font-size: 14px; }
-  .gate-start { font-size: 14px; padding: 10px 19px; }
+  .gate-paper { width: 80vw; padding: 25px 16px 23px; gap: 12px; }
+  .official-logo-slot img { width: min(220px, 72vw); }
+  .stage { border-width: 8px; padding-inline: 20px; }
+  .stage::after { height: 14px; }
+  .scenario-panel h3 { font-size: 16px; }
+  .answer-option { font-size: 16px; }
 }
+
+
+/* Sample CTA final colour */
+.gate-start { background: var(--berry); border-radius: 999px; box-shadow: 0 5px 0 #8d1737; }
+.gate-start:hover { background: #a9153c; }
