@@ -8,7 +8,7 @@ window.SCOME_CONFIG = {
   organizationPersian: 'انجمن علمی دانشجویان پزشکی شیراز',
   committeeName: 'SCOME | کمیته آموزش پزشکی',
   facultyName: 'دانشکده پزشکی شیراز',
-  imsaLogoPath: '',
+  imsaLogoPath: 'assets/imsa-shiraz-logo.png',
   scomeLogoPath: '',
   logoPath: 'assets/scome-mark.png',
   registrationUrl: '',

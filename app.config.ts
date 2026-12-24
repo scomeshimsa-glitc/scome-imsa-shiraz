@@ -1,3 +1,3 @@
 export default {
-  logoUrl: "./assets/scome-mark.png"
+  logoUrl: "./assets/imsa-shiraz-logo.png"
 };

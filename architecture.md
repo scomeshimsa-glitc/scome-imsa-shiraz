@@ -6,7 +6,7 @@ A premium Persian RTL **academic field notebook / interactive digital booklet**.
 
 ## Identity
 
-The visual system uses deep navy for trust and academic focus, SCOME teal for participation and improvement, academic blue for structure, coral for reflective prompts, and paper-white surfaces for the booklet metaphor. IMSA Shiraz and SCOME logo slots are configurable in `config.js`. Because no official logo files were attached in the current project, the experience shows neutral fallback wordmarks rather than fabricating official marks.
+The visual system uses deep navy for trust and academic focus, SCOME teal for participation and improvement, academic blue for structure, coral for reflective prompts, and paper-white surfaces for the booklet metaphor. The supplied official IMSA Shiraz logo is used unchanged in the entrance gate through `config.js`; the SCOME logo slot remains configurable for a future official asset.
 
 ## Experience architecture
 

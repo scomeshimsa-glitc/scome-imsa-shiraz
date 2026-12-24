@@ -4,7 +4,7 @@
 
 The experience represents the real medical student organization **IMSA Shiraz | انجمن علمی دانشجویان پزشکی شیراز** and its **SCOME | کمیته آموزش پزشکی** committee. The core statement is: «آموزش پزشکی خودبه‌خود بهتر نمی‌شود؛ کسانی آن را بهتر می‌کنند که برای تغییر آن قدم برمی‌دارند.»
 
-Official supplied logo files must be used unchanged when provided. The current repository contains configurable logo slots but no official IMSA Shiraz or SCOME logo attachment was present; it must not fabricate or recolor an official logo.
+The supplied official IMSA Shiraz logo is used unchanged in the entrance gate and project branding. The SCOME logo slot remains configurable for a future official asset; the system must not fabricate or recolor official logos.
 
 ## Experience
 
