@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پیش‌نمایش طراحی SCOME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --paper-deep: #f8efdc;
+      --ink: #1d2448;
+      --muted: #5d5670;
+      --gold: #d99a1e;
+      --ruby: #c81e4a;
+      --teal: #0f8f8a;
+      --blue: #1b4fb5;
+      --wood: #5a2e17;
+      --wood-deep: #3b1d0e;
+      --shadow: 0 22px 55px rgba(24, 16, 10, .25);
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body { color: var(--ink); background: var(--paper-deep); font-family: Vazirmatn, Tahoma, sans-serif; line-height: 1.85; }
+    h1, h2, h3 { margin: 0; font-family: Lalezar, Vazirmatn, sans-serif; font-weight: 400; line-height: 1.45; }
+    p { margin: 0; }
+    button, a { font: inherit; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .view { min-height: 100vh; }
+    .is-hidden { display: none !important; }
+
+    /* Shared Iranian orosi-inspired wood and glass pattern. Official logos remain image assets. */
+    .glass-pattern {
+      background:
+        repeating-linear-gradient(45deg, transparent 0 28px, var(--wood-deep) 28px 33px),
+        repeating-linear-gradient(-45deg, transparent 0 28px, var(--wood-deep) 28px 33px),
+        conic-gradient(from 10deg, #c81e4a, #f0a818, #0f8f8a, #1b4fb5, #c81e4a) 0 0 / 100px 100px;
+    }
+    .wood-frame { border: 10px solid var(--wood); box-shadow: inset 0 0 0 4px #8b4d2b, var(--shadow); }
+    .paper-surface { background: var(--paper); }
+    .arch-card { border: 5px double var(--gold); border-radius: 11rem 11rem 1.2rem 1.2rem; }
+    .eyebrow { color: var(--teal); font-size: 14px; font-weight: 800; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .primary {
+      border: 0; border-radius: 999px; background: var(--ruby); color: #fff; cursor: pointer;
+      min-height: 50px; padding: 9px 27px; font-weight: 800; box-shadow: 0 8px 18px rgba(200, 30, 74, .22);
+      transition: transform .25s ease, filter .25s ease;
+    }
+    .primary:hover { filter: brightness(.92); transform: translateY(-2px); }
+
+    /* Cover */
+    .cover { position: relative; display: grid; place-items: center; overflow: hidden; background: var(--wood); perspective: 1200px; }
+    .cover .door { position: absolute; inset: 0 auto 0; width: 50%; border: 10px solid var(--wood); transition: transform 1.6s cubic-bezier(.6,0,.3,1); z-index: 2; }
+    .cover .door.r { right: 0; transform-origin: right center; }
+    .cover .door.l { left: 0; transform-origin: left center; }
+    .cover.open .door.r { transform: rotateY(100deg); }
+    .cover.open .door.l { transform: rotateY(-100deg); }
+    .cover-card { position: relative; z-index: 3; width: min(86vw, 450px); min-height: min(72vh, 620px); display: flex; align-items: center; justify-content: space-between; flex-direction: column; padding: 72px 28px 34px; text-align: center; box-shadow: var(--shadow); }
+    .cover-card::before { content: ''; position: absolute; inset: 18px; border: 1px solid rgba(217,154,30,.65); border-radius: 10rem 10rem .8rem .8rem; pointer-events: none; }
+    .cover-logo { position: relative; z-index: 1; width: min(72%, 240px); height: 120px; object-fit: contain; }
+    .cover-copy { position: relative; z-index: 1; display: grid; gap: 18px; justify-items: center; }
+    .cover-copy h1 { font-size: clamp(3rem, 10vw, 5rem); color: var(--ink); }
+    .cover-copy p { max-width: 280px; color: var(--muted); font-size: 16px; }
+    .cover-note { position: relative; z-index: 1; font-size: 14px; color: var(--muted); }
+
+    /* One internal page */
+    .inside { min-height: 100vh; padding: clamp(16px, 3vw, 42px); display: grid; place-items: center; background: var(--wood-deep); }
+    .inside-shell { width: min(100%, 1120px); overflow: hidden; background: var(--paper); border: 10px solid var(--wood); box-shadow: var(--shadow); }
+    .pattern-band { height: 58px; border-bottom: 5px solid var(--wood); }
+    .pattern-band.bottom { border-top: 5px solid var(--wood); border-bottom: 0; }
+    .inside-content { padding: clamp(24px, 5vw, 64px) clamp(18px, 7vw, 92px); }
+    .inside-kicker { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 14px; border-bottom: 1px solid rgba(217,154,30,.6); padding-bottom: 14px; }
+    .inside-kicker strong { color: var(--ink); font-size: 15px; }
+    .inside-heading { display: grid; gap: 14px; max-width: 760px; margin: 35px auto 30px; text-align: center; }
+    .inside-heading h2 { font-size: clamp(2rem, 5vw, 3.6rem); }
+    .inside-heading p { color: var(--muted); font-size: 16px; }
+    .scenario { max-width: 880px; margin: 0 auto; padding: clamp(22px, 4vw, 38px); background: var(--ink); color: #fffaf0; border-radius: 7rem 7rem 1rem 1rem; box-shadow: 0 12px 32px rgba(24, 16, 10, .2); }
+    .scenario h3 { font-size: clamp(1.4rem, 3vw, 2rem); text-align: center; }
+    .scenario-question { margin: 13px auto 24px; max-width: 680px; color: #f7ead0; font-size: 16px; text-align: center; }
+    .options { display: grid; gap: 11px; }
+    .option { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 10px; width: 100%; min-height: 58px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.3); border-radius: 10px; background: rgba(255,255,255,.06); color: #fffaf0; text-align: right; cursor: pointer; transition: background .22s ease, border-color .22s ease; }
+    .option:hover, .option.is-active { background: rgba(15,143,138,.24); border-color: #5ee6d0; }
+    .option b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.15); font-size: 14px; }
+    .feedback { min-height: 0; margin-top: 16px; padding: 0 16px; color: #d8f3e6; font-size: 15px; }
+    .inside-action { display: flex; justify-content: center; margin-top: 28px; }
+    @media (max-width: 560px) {
+      .wood-frame, .inside-shell { border-width: 6px; }
+      .cover-card { min-height: 78vh; padding: 54px 20px 25px; }
+      .cover-logo { height: 96px; }
+      .inside { padding: 0; }
+      .pattern-band { height: 34px; }
+      .inside-content { padding: 24px 16px 30px; }
+      .inside-kicker { font-size: 14px; }
+      .inside-kicker strong { font-size: 14px; }
+      .scenario { border-radius: 4rem 4rem 1rem 1rem; padding: 22px 14px; }
+      .option { font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <section id="cover" class="view cover">
+    <div class="door r glass-pattern" aria-hidden="true"></div>
+    <div class="door l glass-pattern" aria-hidden="true"></div>
+    <div class="cover-card arch-card paper-surface">
+      <img class="cover-logo" src="assets/imsa-shiraz-wordmark.jpg" alt="لوگوی رسمی IMSA Shiraz">
+      <div class="cover-copy">
+        <h1>SCOME</h1>
+        <p>آموزش پزشکی را با مشارکت بهتر می‌کنیم.</p>
+        <button class="primary" id="open-book" type="button">دفترچه را باز کن</button>
+      </div>
+      <span class="cover-note">دفترچهٔ آموزش پزشکی</span>
+    </div>
+  </section>
+
+  <section id="inside" class="view inside is-hidden">
+    <main class="inside-shell">
+      <div class="pattern-band glass-pattern" aria-hidden="true"></div>
+      <div class="inside-content paper-surface">
+        <div class="inside-kicker"><strong>صفحهٔ اول دفترچه</strong><span class="ltr">01 / 06</span></div>
+        <header class="inside-heading">
+          <span class="eyebrow">یک مسئلهٔ واقعی</span>
+          <h2>از همین‌جا شروع کنیم</h2>
+          <p>بین مباحث علوم پایه و کاربرد بالینی آن‌ها فاصله‌ای احساس می‌شود. اگر بخواهیم این مسئله را در دانشکده بررسی کنیم، از کجا شروع می‌کنیم؟</p>
+        </header>
+        <section class="scenario" aria-labelledby="scenario-title">
+          <h3 id="scenario-title">یک قدم آموزشی را انتخاب کن</h3>
+          <p class="scenario-question">هر سه مسیر می‌توانند بخشی از پاسخ باشند؛ تفاوت در این است که هرکدام چه چیزی را روشن می‌کنند.</p>
+          <div class="options">
+            <button class="option" type="button" data-feedback="سریع به نیاز فوری پاسخ می‌دهد؛ اما بدون شناخت ریشهٔ مشکل ممکن است فقط ساعت کلاس اضافه شود."><b>۱</b><span>برگزاری چند کلاس تلفیقی برای مباحث دشوار</span></button>
+            <button class="option" type="button" data-feedback="تصویر دقیق‌تری از مسئله می‌دهد؛ اما اگر به اقدام نرسد، در حد یک پرسشنامه می‌ماند."><b>۲</b><span>نیازسنجی و گفت‌وگو با دانشجویان و استادان</span></button>
+            <button class="option" type="button" data-feedback="ایده را در عمل می‌آزماید؛ اما باید از قبل معلوم باشد چه چیزی و چگونه ارزیابی می‌شود."><b>۳</b><span>اجرای آزمایشی چند جلسهٔ مبتنی بر مورد</span></button>
+          </div>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </section>
+        <div class="inside-action"><button class="primary" type="button">ادامهٔ دفترچه <span aria-hidden="true">←</span></button></div>
+      </div>
+      <div class="pattern-band bottom glass-pattern" aria-hidden="true"></div>
+    </main>
+  </section>
+  <script>
+    const cover = document.querySelector('#cover');
+    const inside = document.querySelector('#inside');
+    const show = page => { cover.classList.toggle('is-hidden', page !== 'cover'); inside.classList.toggle('is-hidden', page !== 'inside'); };
+    show(location.hash === '#inside' ? 'inside' : 'cover');
+    document.querySelector('#open-book').addEventListener('click', () => { cover.classList.add('open'); setTimeout(() => { location.hash = 'inside'; show('inside'); }, 900); });
+    document.querySelectorAll('.option').forEach(option => option.addEventListener('click', () => {
+      document.querySelectorAll('.option').forEach(item => item.classList.remove('is-active'));
+      option.classList.add('is-active');
+      document.querySelector('#feedback').textContent = option.dataset.feedback;
+    }));
+  </script>
+</body>
+</html>
