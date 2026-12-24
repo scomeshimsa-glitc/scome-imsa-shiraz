@@ -262,8 +262,17 @@
   function renderFinal() {
     const contact = config.contactEmail ? `ایمیل: ${config.contactEmail}` : config.contactText;
     $('#footer-config-note').textContent = `${config.organizationName || 'IMSA Shiraz'} · ${contact || 'SCOME | Learn. Teach. Improve.'}`;
-    const socials = [config.telegramUrl ? `تلگرام: ${config.telegramUrl}` : '', config.instagramUrl ? `اینستاگرام: ${config.instagramUrl}` : ''].filter(Boolean);
-    $('#social-placeholder').textContent = socials.length ? socials.join(' · ') : 'تلگرام و اینستاگرام محلی پس از تأیید در config.js اضافه می‌شوند.';
+    const socialLinks = [
+      { id: 'x-link', url: config.xUrl, label: 'شبکه X ↗' },
+      { id: 'instagram-link', url: config.instagramUrl, label: 'Instagram ↗' },
+      { id: 'telegram-link', url: config.telegramUrl, label: 'Telegram ↗' }
+    ];
+    socialLinks.forEach(({ id, url, label }) => {
+      const link = $(`#${id}`);
+      link.hidden = !url;
+      if (url) { link.href = url; link.textContent = label; }
+    });
+    $('#social-placeholder').hidden = socialLinks.some(item => Boolean(item.url));
     const completion = $('#completion-box');
     completion.classList.toggle('is-done', state.completed[5]);
     $('#finish-journey').textContent = state.completed[5] ? 'تجربه ثبت شده است' : 'ثبت تکمیل تجربه';

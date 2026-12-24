@@ -1,7 +1,7 @@
 /*
   تنظیمات هویت محلی IMSA Shiraz
   اگر فایل لوگوی رسمی در اختیار تیم قرار گرفت، مسیر آن را در imsaLogoPath یا scomeLogoPath وارد کن.
-  تا زمانی که لینک شبکه اجتماعی یا فرم رسمی تأیید نشده است، مقدار آن را خالی نگه دار.
+  لینک‌های رسمی تأییدشده شبکه‌های اجتماعی در پایین تنظیم شده‌اند.
 */
 window.SCOME_CONFIG = {
   organizationName: 'IMSA Shiraz',
@@ -12,8 +12,9 @@ window.SCOME_CONFIG = {
   scomeLogoPath: '',
   logoPath: 'assets/scome-mark.png',
   registrationUrl: '',
-  telegramUrl: '',
-  instagramUrl: '',
+  instagramUrl: 'https://www.instagram.com/imsa_shiraz?igsh=bGtxNHppMDRnZGlt',
+  xUrl: 'https://x.com/imsa_shiraz',
+  telegramUrl: 'https://t.me/MSA_sums',
   contactEmail: '',
   contactText: 'اطلاعات تماس و لینک‌های محلی پس از تأیید تیم در همین فایل اضافه می‌شوند.',
   missionStatus: 'پیشنهادی',
