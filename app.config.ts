@@ -1,3 +1,3 @@
 export default {
-  logoUrl: "./assets/imsa-shiraz-logo.png"
+  logoUrl: "./assets/imsa-shiraz-wordmark.jpg"
 };
